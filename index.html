@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0e6759">
+    <title>Budget Pocket</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Budget Pocket</p>
+          <h1 data-i18n="appTitle">Monthly Money Tracker</h1>
+        </div>
+      </header>
+
+      <main>
+        <section class="app-screen active" data-screen="home">
+        <section class="summary-band" aria-label="Monthly summary">
+          <div class="month-row">
+            <label for="monthPicker" data-i18n="month">Month</label>
+            <input id="monthPicker" type="month">
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-label" data-i18n="leftToSpend">Left to Spend</span>
+              <strong id="remainingAmount">$0.00</strong>
+            </div>
+            <div class="meter-wrap" aria-hidden="true">
+              <div id="budgetMeter" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <article>
+              <span data-i18n="budget">Budget</span>
+              <strong id="budgetAmount">$0.00</strong>
+            </article>
+            <article>
+              <span data-i18n="spent">Spent</span>
+              <strong id="spentAmount">$0.00</strong>
+            </article>
+            <article>
+              <span data-i18n="income">Income</span>
+              <strong id="incomeAmount">$0.00</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="work-area" aria-label="Budget controls">
+          <div class="panel setup-panel">
+            <h2 data-i18n="plan">Plan</h2>
+            <form id="budgetForm" class="inline-form">
+              <label>
+                <span data-i18n="monthlyBudget">Monthly budget</span>
+                <input id="monthlyBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1800.00">
+              </label>
+              <label>
+                <span data-i18n="monthlyIncome">Monthly income</span>
+                <input id="monthlyIncome" type="number" inputmode="decimal" min="0" step="0.01" placeholder="3200.00">
+              </label>
+              <button type="submit" data-i18n="savePlan">Save Plan</button>
+            </form>
+          </div>
+        </section>
+        </section>
+
+        <section class="app-screen" data-screen="add">
+        <section class="work-area" aria-label="Add transaction">
+          <div class="panel">
+            <div class="section-title">
+              <h2 data-i18n="addTransaction">Add Transaction</h2>
+              <div class="type-toggle" role="group" aria-label="Transaction type">
+                <button class="active" data-type="expense" type="button" data-i18n="expense">Expense</button>
+                <button data-type="income" type="button" data-i18n="income">Income</button>
+              </div>
+            </div>
+            <form id="transactionForm" class="transaction-form">
+              <label>
+                <span data-i18n="name">Name</span>
+                <input id="transactionName" required maxlength="48" placeholder="Groceries" data-i18n-placeholder="namePlaceholder">
+              </label>
+              <label>
+                <span data-i18n="amount">Amount</span>
+                <input id="transactionAmount" required type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="54.25">
+              </label>
+              <label>
+                <span data-i18n="category">Category</span>
+                <select id="transactionCategory">
+                  <option value="food" data-i18n="catFood">Food</option>
+                  <option value="gas" data-i18n="catGas">Gas</option>
+                  <option value="rent" data-i18n="catRent">Rent</option>
+                  <option value="utilities" data-i18n="catUtilities">Utilities</option>
+                  <option value="phone" data-i18n="catPhone">Phone</option>
+                  <option value="health" data-i18n="catHealth">Health</option>
+                  <option value="shopping" data-i18n="catShopping">Shopping</option>
+                  <option value="fun" data-i18n="catFun">Fun</option>
+                  <option value="savings" data-i18n="catSavings">Savings</option>
+                  <option value="other" data-i18n="catOther">Other</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="date">Date</span>
+                <input id="transactionDate" required type="date">
+              </label>
+              <div class="receipt-actions">
+                <span data-i18n="receipt">Receipt</span>
+                <input id="receiptPhoto" type="file" accept="image/*" capture="environment">
+                <input id="receiptGallery" type="file" accept="image/*">
+                <button id="takeReceiptButton" class="small-button" type="button" data-i18n="takeReceiptPhoto">Take Receipt Photo</button>
+                <button id="chooseReceiptButton" class="small-button" type="button" data-i18n="chooseReceiptPhoto">Choose Photo</button>
+              </div>
+              <div id="receiptPreview" class="receipt-preview" hidden>
+                <img alt="">
+                <div class="receipt-preview-actions">
+                  <button id="retakeReceiptButton" type="button" data-i18n="retakeReceipt">Retake</button>
+                  <button id="clearReceiptButton" type="button" data-i18n="removeReceipt">Remove Receipt</button>
+                </div>
+              </div>
+              <button type="submit" data-i18n="addTransactionButton">Add Transaction</button>
+            </form>
+          </div>
+        </section>
+        </section>
+
+        <section class="app-screen" data-screen="bills">
+        <section class="bills" aria-label="Bills due">
+          <div class="section-title">
+            <h2 data-i18n="bills">Bills</h2>
+            <span id="billCount">0 due</span>
+          </div>
+          <form id="billForm" class="bill-form">
+            <label>
+              <span data-i18n="billName">Bill name</span>
+              <input id="billName" maxlength="48" placeholder="Electric" data-i18n-placeholder="billNamePlaceholder">
+            </label>
+            <label>
+              <span data-i18n="amount">Amount</span>
+              <input id="billAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="95.00">
+            </label>
+            <label>
+              <span data-i18n="dueDay">Due day</span>
+              <input id="billDueDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="15">
+            </label>
+            <button type="submit" data-i18n="addBill">Add Bill</button>
+          </form>
+          <ul id="billList" class="bill-list"></ul>
+        </section>
+        </section>
+
+        <section class="app-screen" data-screen="categories">
+        <section class="insights" aria-label="Spending insights">
+          <div class="section-title">
+            <h2 data-i18n="categories">Categories</h2>
+            <span id="categoryCount">0 used</span>
+          </div>
+          <form id="limitForm" class="limit-form">
+            <label>
+              <span data-i18n="limitCategory">Limit category</span>
+              <select id="limitCategory">
+                <option value="food" data-i18n="catFood">Food</option>
+                <option value="gas" data-i18n="catGas">Gas</option>
+                <option value="rent" data-i18n="catRent">Rent</option>
+                <option value="utilities" data-i18n="catUtilities">Utilities</option>
+                <option value="phone" data-i18n="catPhone">Phone</option>
+                <option value="health" data-i18n="catHealth">Health</option>
+                <option value="shopping" data-i18n="catShopping">Shopping</option>
+                <option value="fun" data-i18n="catFun">Fun</option>
+                <option value="savings" data-i18n="catSavings">Savings</option>
+                <option value="other" data-i18n="catOther">Other</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="categoryLimit">Monthly limit</span>
+              <input id="categoryLimit" type="number" inputmode="decimal" min="0" step="0.01" placeholder="300.00">
+            </label>
+            <button type="submit" data-i18n="saveLimit">Save Limit</button>
+          </form>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+        </section>
+
+        <section class="app-screen" data-screen="more">
+        <section class="transactions" aria-label="Transactions">
+          <div class="section-title">
+            <h2 data-i18n="transactions">Transactions</h2>
+            <div class="backup-actions">
+              <button id="exportButton" class="small-button" type="button" data-i18n="export">Export</button>
+              <label class="small-button file-label">
+                <span data-i18n="import">Import</span>
+                <input id="importInput" type="file" accept="application/json">
+              </label>
+            </div>
+          </div>
+          <label class="search-field">
+            <span data-i18n="search">Search</span>
+            <input id="transactionSearch" type="search" placeholder="Groceries, gas..." data-i18n-placeholder="searchPlaceholder">
+          </label>
+          <ul id="transactionList" class="transaction-list"></ul>
+        </section>
+
+        <section class="settings" aria-label="Settings">
+          <div class="section-title">
+            <h2 data-i18n="settings">Settings</h2>
+          </div>
+          <div class="settings-grid">
+            <div>
+              <span data-i18n="language">Language</span>
+              <div class="language-toggle" role="group" aria-label="Language">
+                <button class="active" data-lang="en" type="button">EN</button>
+                <button data-lang="es" type="button">ES</button>
+              </div>
+            </div>
+            <div>
+              <span data-i18n="themeMode">Theme mode</span>
+              <button class="icon-button setting-button" id="themeToggleButton" type="button" title="Dark mode" aria-label="Dark mode">
+                <span aria-hidden="true">M</span>
+              </button>
+            </div>
+            <div>
+              <span data-i18n="dangerZone">Danger zone</span>
+              <button class="small-button danger-button" id="resetDemoButton" type="button" title="Clear all saved budget data" aria-label="Clear all saved budget data" data-i18n="clearAll">Clear All</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="about" aria-label="About app">
+          <div class="section-title">
+            <h2 data-i18n="about">About</h2>
+          </div>
+          <dl class="about-list">
+            <div>
+              <dt data-i18n="appName">App name</dt>
+              <dd>Budget Pocket</dd>
+            </div>
+            <div>
+              <dt data-i18n="creator">Creator</dt>
+              <dd>Leonardo Navarrete</dd>
+            </div>
+            <div>
+              <dt data-i18n="version">Version</dt>
+              <dd>V 1.2</dd>
+            </div>
+          </dl>
+        </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="App menu">
+        <button class="active" type="button" data-target-screen="home">
+          <span aria-hidden="true">H</span>
+          <strong data-i18n="navHome">Home</strong>
+        </button>
+        <button type="button" data-target-screen="add">
+          <span aria-hidden="true">+</span>
+          <strong data-i18n="navAdd">Add</strong>
+        </button>
+        <button type="button" data-target-screen="bills">
+          <span aria-hidden="true">B</span>
+          <strong data-i18n="navBills">Bills</strong>
+        </button>
+        <button type="button" data-target-screen="categories">
+          <span aria-hidden="true">C</span>
+          <strong data-i18n="navCategories">Categories</strong>
+        </button>
+        <button type="button" data-target-screen="more">
+          <span aria-hidden="true">...</span>
+          <strong data-i18n="navMore">More</strong>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="receiptDialog" class="receipt-dialog">
+      <div class="receipt-dialog-head">
+        <strong data-i18n="receipt">Receipt</strong>
+        <button id="closeReceiptDialog" type="button" aria-label="Close">X</button>
+      </div>
+      <img id="receiptDialogImage" alt="">
+    </dialog>
+
+    <template id="transactionTemplate">
+      <li>
+        <div class="transaction-main">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="transaction-side">
+          <button class="receipt-thumb" type="button" hidden title="View receipt" aria-label="View receipt">
+            <img alt="">
+          </button>
+          <strong></strong>
+          <button type="button" title="Delete transaction" aria-label="Delete transaction">X</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
